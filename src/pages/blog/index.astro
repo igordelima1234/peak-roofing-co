@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getAllBlogPosts } from '../../lib/sanity';
+import type { BlogPost } from '../../lib/sanity';
+
+let posts: BlogPost[] = [];
+
+try {
+  posts = await getAllBlogPosts();
+} catch {
+  // Sanity not configured yet
+}
+---
+
+<BaseLayout
+  title="Roofing Tips & News | Peak Roofing Co. Blog"
+  description="Read the latest roofing tips, maintenance guides, and news from Peak Roofing Co. Learn how to protect your home and get the most from your roof."
+>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Roofing Tips & News</h1>
+      <p>
+        Expert advice, maintenance guides, and industry news from our team of roofing professionals.
+      </p>
+    </div>
+  </div>
+
+  <!-- Blog Posts -->
+  <section class="section" aria-labelledby="posts-heading">
+    <div class="container">
+      <h2 class="sr-only" id="posts-heading">All Blog Posts</h2>
+
+      {posts.length > 0 ? (
+        <div class="blog-grid">
+          {posts.map((post) => (
+            <BlogCard
+              title={post.title}
+              excerpt={post.excerpt || ''}
+              date={post.publishedAt}
+              slug={post.slug.current}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <div class="empty-state__icon" aria-hidden="true">📰</div>
+          <h2 class="empty-state__title">Blog Posts Coming Soon</h2>
+          <p class="empty-state__text">
+            We're working on helpful roofing tips and guides. Check back soon, or <a href="/contact">contact us</a> with your questions — we're always happy to help.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="section newsletter" aria-labelledby="newsletter-heading">
+    <div class="container newsletter__inner">
+      <div class="newsletter__text">
+        <h2 class="newsletter__title" id="newsletter-heading">
+          Have a Roofing Question?
+        </h2>
+        <p class="newsletter__subtitle">
+          Our experts are here to help. Reach out anytime — we'll give you a straight, honest answer.
+        </p>
+      </div>
+      <a href="/contact" class="btn btn-primary">
+        Ask Our Experts
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .empty-state__icon {
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .empty-state__title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .empty-state__text {
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .empty-state__text a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .newsletter {
+    background-color: var(--color-light);
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .newsletter__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .newsletter__title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter__subtitle {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .newsletter__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

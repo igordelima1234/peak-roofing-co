@@ -1,0 +1,688 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getFeaturedServices, getRecentBlogPosts } from '../lib/sanity';
+import type { Service, BlogPost } from '../lib/sanity';
+
+// Fetch CMS data — these will gracefully fall back to empty arrays if Sanity
+// isn't configured yet, so the page still renders.
+let services: Service[] = [];
+let recentPosts: BlogPost[] = [];
+
+try {
+  [services, recentPosts] = await Promise.all([
+    getFeaturedServices(3),
+    getRecentBlogPosts(3),
+  ]);
+} catch {
+  // Sanity not configured yet — site will render with fallback content
+}
+
+const testimonials = [
+  {
+    id: 1,
+    name: 'Sarah M.',
+    location: 'Homeowner, Oakwood',
+    rating: 5,
+    text: 'Peak Roofing Co. replaced our entire roof in just two days. The crew was professional, the price was fair, and the finished product looks incredible. I\'d recommend them to anyone.',
+  },
+  {
+    id: 2,
+    name: 'James R.',
+    location: 'Property Manager',
+    rating: 5,
+    text: 'I\'ve used Peak Roofing for three commercial properties now. Their attention to detail and commitment to quality is unmatched. Fast, reliable, and honest.',
+  },
+  {
+    id: 3,
+    name: 'Linda K.',
+    location: 'Homeowner, Riverside',
+    rating: 5,
+    text: 'After a bad storm damaged our roof, Peak Roofing came out the very next day for an assessment. The insurance process was a breeze with their help. Truly five-star service.',
+  },
+];
+
+const stats = [
+  { value: '25+', label: 'Years in Business' },
+  { value: '1,200+', label: 'Roofs Completed' },
+  { value: '5 ★', label: 'Star Rating' },
+];
+
+// Fallback services when CMS isn't configured
+const fallbackServices: Service[] = [
+  {
+    _id: 'fb-1',
+    _type: 'service',
+    title: 'Roof Replacement',
+    slug: { _type: 'slug', current: 'roof-replacement' },
+    description: 'Complete tear-off and replacement of your existing roof using premium materials. We work with asphalt shingles, metal, tile, and more.',
+    icon: '🏠',
+  },
+  {
+    _id: 'fb-2',
+    _type: 'service',
+    title: 'Roof Repair',
+    slug: { _type: 'slug', current: 'roof-repair' },
+    description: 'Fast, effective repairs for leaks, storm damage, missing shingles, and more. We diagnose the problem and fix it right — the first time.',
+    icon: '🔧',
+  },
+  {
+    _id: 'fb-3',
+    _type: 'service',
+    title: 'Storm Damage',
+    slug: { _type: 'slug', current: 'storm-damage' },
+    description: 'We specialize in storm damage restoration and work directly with your insurance company to get your roof back to perfect condition.',
+    icon: '⛈️',
+  },
+];
+
+const displayServices = services.length > 0 ? services : fallbackServices;
+---
+
+<BaseLayout
+  title="Peak Roofing Co. | Your Roof. Our Priority."
+  description="Peak Roofing Co. is your trusted local roofing contractor. With 25+ years of experience and 1,200+ roofs completed, we deliver quality you can count on. Get a free quote today."
+>
+
+  <!-- ───────── HERO ───────── -->
+  <HeroSection
+    headline="Your Roof. Our Priority."
+    subheadline="Peak Roofing Co. has been protecting homes and businesses across the community for over 25 years. Quality materials, expert craftsmanship, and honest pricing — guaranteed."
+    ctaText="Get a Free Quote"
+    ctaLink="/contact"
+    secondaryCtaText="View Our Services"
+    secondaryCtaLink="/services"
+  />
+
+  <!-- ───────── SERVICES SNAPSHOT ───────── -->
+  <section class="section services-snapshot" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title" id="services-heading">Expert Roofing Services</h2>
+        <p class="section-subtitle">
+          From minor repairs to full replacements, we have the expertise to handle every roofing need with care and precision.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        {displayServices.map((service) => (
+          <ServiceCard
+            title={service.title}
+            description={service.description || ''}
+            link={`/services/${service.slug.current}`}
+            icon={service.icon}
+          />
+        ))}
+      </div>
+
+      <div class="services-cta">
+        <a href="/services" class="btn btn-outline">
+          View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── STATS BAR ───────── -->
+  <section class="stats-bar" aria-labelledby="stats-heading">
+    <div class="container">
+      <h2 class="sr-only" id="stats-heading">Our Track Record</h2>
+      <div class="stats-grid">
+        {stats.map((stat) => (
+          <div class="stat-item">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── WHY CHOOSE US ───────── -->
+  <section class="section why-us" aria-labelledby="why-us-heading">
+    <div class="container why-us__inner">
+      <div class="why-us__text">
+        <span class="section-label">Why Peak Roofing</span>
+        <h2 class="section-title" id="why-us-heading">
+          Quality You Can See. Service You Can Trust.
+        </h2>
+        <p class="section-subtitle why-us__subtitle">
+          We're a family-owned business built on a simple promise: treat every roof like it's our own. That means premium materials, transparent pricing, and standing behind our work — always.
+        </p>
+
+        <ul class="why-us__features">
+          <li class="why-us__feature">
+            <div class="why-us__feature-icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Licensed, Bonded & Insured</strong>
+              <p>Full coverage so you're protected from start to finish.</p>
+            </div>
+          </li>
+          <li class="why-us__feature">
+            <div class="why-us__feature-icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Lifetime Workmanship Warranty</strong>
+              <p>We stand behind our work with an industry-leading warranty.</p>
+            </div>
+          </li>
+          <li class="why-us__feature">
+            <div class="why-us__feature-icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Same-Day Emergency Response</strong>
+              <p>Roof leak? Don't wait. We offer same-day emergency service.</p>
+            </div>
+          </li>
+          <li class="why-us__feature">
+            <div class="why-us__feature-icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Insurance Claim Assistance</strong>
+              <p>We work directly with your insurance company for a hassle-free claim.</p>
+            </div>
+          </li>
+        </ul>
+
+        <a href="/contact" class="btn btn-primary" style="margin-top: 1rem;">
+          Schedule Your Free Inspection
+        </a>
+      </div>
+
+      <div class="why-us__visual" aria-hidden="true">
+        <div class="why-us__visual-inner">
+          <div class="why-us__badge-float">
+            <div class="why-us__badge-number">25+</div>
+            <div class="why-us__badge-text">Years of<br/>Excellence</div>
+          </div>
+          <svg viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="why-us__svg">
+            <!-- House outline -->
+            <rect x="60" y="160" width="280" height="180" rx="4" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="2"/>
+            <!-- Roof -->
+            <path d="M40 165 L200 40 L360 165" stroke="#B91C1C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="#B91C1C" fill-opacity="0.08"/>
+            <!-- Door -->
+            <rect x="160" y="260" width="80" height="80" rx="4" fill="#d1d5db"/>
+            <!-- Windows -->
+            <rect x="90" y="200" width="70" height="50" rx="4" fill="#bfdbfe"/>
+            <line x1="125" y1="200" x2="125" y2="250" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="90" y1="225" x2="160" y2="225" stroke="#93c5fd" stroke-width="1.5"/>
+            <rect x="240" y="200" width="70" height="50" rx="4" fill="#bfdbfe"/>
+            <line x1="275" y1="200" x2="275" y2="250" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="240" y1="225" x2="310" y2="225" stroke="#93c5fd" stroke-width="1.5"/>
+            <!-- Chimney -->
+            <rect x="270" y="80" width="36" height="70" rx="2" fill="#9ca3af"/>
+            <rect x="266" y="76" width="44" height="12" rx="2" fill="#6b7280"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── TESTIMONIALS ───────── -->
+  <section class="section testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What Clients Say</span>
+        <h2 class="section-title" id="testimonials-heading">Trusted by Homeowners Like You</h2>
+        <p class="section-subtitle">
+          Don't just take our word for it — here's what our customers say about working with Peak Roofing Co.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        {testimonials.map((t) => (
+          <blockquote class="testimonial-card">
+            <div class="testimonial-card__stars" aria-label={`${t.rating} out of 5 stars`}>
+              {'★'.repeat(t.rating)}
+            </div>
+            <p class="testimonial-card__text">"{t.text}"</p>
+            <footer class="testimonial-card__footer">
+              <div class="testimonial-card__avatar" aria-hidden="true">
+                {t.name.charAt(0)}
+              </div>
+              <div>
+                <cite class="testimonial-card__name">{t.name}</cite>
+                <span class="testimonial-card__location">{t.location}</span>
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── RECENT BLOG POSTS ───────── -->
+  {recentPosts.length > 0 && (
+    <section class="section blog-preview" aria-labelledby="blog-heading">
+      <div class="container">
+        <div class="section-header section-header--row">
+          <div>
+            <span class="section-label">From the Blog</span>
+            <h2 class="section-title" id="blog-heading">Roofing Tips & News</h2>
+          </div>
+          <a href="/blog" class="btn btn-outline">View All Posts</a>
+        </div>
+
+        <div class="blog-grid">
+          {recentPosts.map((post) => (
+            <BlogCard
+              title={post.title}
+              excerpt={post.excerpt || ''}
+              date={post.publishedAt}
+              slug={post.slug.current}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ───────── FINAL CTA BANNER ───────── -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="container cta-banner__inner">
+      <div class="cta-banner__text">
+        <h2 class="cta-banner__title" id="cta-heading">
+          Ready for a Roof You Can Count On?
+        </h2>
+        <p class="cta-banner__subtitle">
+          Get your free, no-obligation estimate today. We'll inspect your roof, walk you through your options, and give you an honest quote — no pressure, no hassle.
+        </p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn-white">
+          Get a Free Quote
+        </a>
+        <a href="tel:+15551234567" class="cta-banner__phone">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          (555) 123-4567
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ── Shared section styles ── */
+  .section-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.625rem;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header--row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: left;
+    max-width: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header--row .section-title {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-size: 1.0625rem;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Services ── */
+  .services-snapshot {
+    background-color: var(--color-light);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .services-cta {
+    text-align: center;
+  }
+
+  /* ── Stats ── */
+  .stats-bar {
+    background-color: var(--color-primary);
+    padding-block: 3rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.375rem;
+  }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Why Us ── */
+  .why-us__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-us__subtitle {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .why-us__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .why-us__feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-us__feature-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-top: 2px;
+  }
+
+  .why-us__feature strong {
+    display: block;
+    color: var(--color-dark);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .why-us__feature p {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+
+  .why-us__visual {
+    background: linear-gradient(135deg, #fef2f2, #f9fafb);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .why-us__visual-inner {
+    position: relative;
+  }
+
+  .why-us__badge-float {
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: var(--shadow-lg);
+    z-index: 1;
+  }
+
+  .why-us__badge-number {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .why-us__badge-text {
+    font-size: 0.5625rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+  }
+
+  .why-us__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Testimonials ── */
+  .testimonials {
+    background-color: var(--color-light);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin: 0;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .testimonial-card__stars {
+    color: #f59e0b;
+    font-size: 1.125rem;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-card__text {
+    color: var(--color-dark);
+    line-height: 1.7;
+    font-size: 0.9375rem;
+    flex: 1;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .testimonial-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+
+  .testimonial-card__avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .testimonial-card__name {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark);
+    font-style: normal;
+    font-size: 0.9375rem;
+  }
+
+  .testimonial-card__location {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  /* ── Blog Preview ── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* ── CTA Banner ── */
+  .cta-banner {
+    background-color: var(--color-primary);
+    padding-block: 5rem;
+  }
+
+  .cta-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .cta-banner__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .cta-banner__subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 540px;
+    line-height: 1.65;
+  }
+
+  .cta-banner__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .cta-banner__phone {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    transition: color var(--transition-fast);
+  }
+
+  .cta-banner__phone:hover {
+    color: white;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .why-us__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .why-us__visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .services-grid,
+    .testimonials-grid,
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cta-banner__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .cta-banner__subtitle {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid,
+    .testimonials-grid,
+    .blog-grid,
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-header--row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  }
+</style>

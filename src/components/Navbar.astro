@@ -1,0 +1,286 @@
+---
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <!-- Logo -->
+    <a href="/" class="navbar__logo" aria-label="Peak Roofing Co. - Home">
+      <svg class="navbar__logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2L2 14h4v14h8v-8h4v8h8V14h4L16 2z" fill="#B91C1C"/>
+      </svg>
+      <span class="navbar__logo-text">
+        <span class="navbar__logo-peak">Peak</span>
+        <span class="navbar__logo-company"> Roofing Co.</span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="navbar__nav" aria-label="Main navigation">
+      <ul class="navbar__nav-list" role="list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class={`navbar__nav-link ${currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'navbar__nav-link--active' : ''}`}
+              aria-current={currentPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- CTA Button -->
+    <a href="/contact" class="btn btn-primary navbar__cta">
+      Get a Free Quote
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="navbar__mobile-toggle"
+      aria-label="Toggle mobile menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="navbar__hamburger"></span>
+      <span class="navbar__hamburger"></span>
+      <span class="navbar__hamburger"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar__mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="navbar__mobile-nav-list" role="list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class={`navbar__mobile-nav-link ${currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'navbar__mobile-nav-link--active' : ''}`}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/contact" class="btn btn-primary navbar__mobile-cta">
+            Get a Free Quote
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 1.5rem;
+  }
+
+  /* Logo */
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .navbar__logo-icon {
+    flex-shrink: 0;
+  }
+
+  .navbar__logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .navbar__logo-peak {
+    color: var(--color-primary);
+  }
+
+  .navbar__logo-company {
+    color: var(--color-dark);
+  }
+
+  /* Desktop Nav */
+  .navbar__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .navbar__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar__nav-link {
+    display: block;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .navbar__nav-link:hover {
+    color: var(--color-primary);
+    background-color: #fef2f2;
+  }
+
+  .navbar__nav-link--active {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  /* CTA */
+  .navbar__cta {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  /* Mobile Toggle */
+  .navbar__mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast);
+  }
+
+  .navbar__mobile-toggle:hover {
+    background-color: #f3f4f6;
+  }
+
+  .navbar__hamburger {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--color-dark);
+    border-radius: 2px;
+    transition: transform var(--transition-base), opacity var(--transition-fast);
+  }
+
+  /* Mobile Menu */
+  .navbar__mobile-menu {
+    display: none;
+    border-top: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    padding: 1rem 0 1.5rem;
+  }
+
+  .navbar__mobile-menu.is-open {
+    display: block;
+  }
+
+  .navbar__mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .navbar__mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .navbar__mobile-nav-link:hover,
+  .navbar__mobile-nav-link--active {
+    color: var(--color-primary);
+    background-color: #fef2f2;
+  }
+
+  .navbar__mobile-cta {
+    width: 100%;
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .navbar__nav,
+    .navbar__cta {
+      display: none;
+    }
+
+    .navbar__mobile-toggle {
+      display: flex;
+    }
+  }
+
+  /* Hamburger animation when open */
+  .navbar__mobile-toggle[aria-expanded="true"] .navbar__hamburger:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .navbar__mobile-toggle[aria-expanded="true"] .navbar__hamburger:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar__mobile-toggle[aria-expanded="true"] .navbar__hamburger:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.navbar__mobile-toggle') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      menu.setAttribute('aria-hidden', String(isOpen));
+      menu.classList.toggle('is-open', !isOpen);
+    });
+  }
+</script>

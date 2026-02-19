@@ -1,0 +1,213 @@
+---
+interface Props {
+  headline: string;
+  subheadline: string;
+  ctaText: string;
+  ctaLink: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+}
+
+const {
+  headline,
+  subheadline,
+  ctaText,
+  ctaLink,
+  secondaryCtaText,
+  secondaryCtaLink,
+} = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <!-- Background pattern overlay -->
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <!-- Badge -->
+    <div class="hero__badge">
+      <span class="hero__badge-dot" aria-hidden="true"></span>
+      Trusted Local Roofing Since 1999
+    </div>
+
+    <!-- Headline -->
+    <h1 class="hero__headline" id="hero-heading">
+      {headline}
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="hero__subheadline">
+      {subheadline}
+    </p>
+
+    <!-- CTAs -->
+    <div class="hero__actions">
+      <a href={ctaLink} class="btn btn-primary hero__cta-primary">
+        {ctaText}
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+      {secondaryCtaText && secondaryCtaLink && (
+        <a href={secondaryCtaLink} class="btn btn-white hero__cta-secondary">
+          {secondaryCtaText}
+        </a>
+      )}
+    </div>
+
+    <!-- Trust indicators -->
+    <div class="hero__trust">
+      <div class="hero__trust-item">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Licensed & Insured
+      </div>
+      <div class="hero__trust-item">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Free Estimates
+      </div>
+      <div class="hero__trust-item">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        Workmanship Warranty
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background-color: var(--color-dark);
+    background-image:
+      linear-gradient(135deg, rgba(185, 28, 28, 0.15) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(17, 24, 39, 0.95) 0%, rgba(17, 24, 39, 0.7) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 5rem;
+    max-width: 780px;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(185, 28, 28, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(185, 28, 28, 0.3);
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__badge-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #DC2626;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .hero__headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subheadline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.65;
+    margin-bottom: 2.25rem;
+    max-width: 580px;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__cta-primary {
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+    padding: 0.875rem 2rem;
+  }
+
+  .hero__cta-secondary {
+    font-size: 1.0625rem;
+    padding: 0.875rem 2rem;
+  }
+
+  .hero__trust {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .hero__trust-item svg {
+    color: #4ade80;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      min-height: 520px;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero__cta-primary,
+    .hero__cta-secondary {
+      justify-content: center;
+    }
+
+    .hero__trust {
+      gap: 1rem;
+    }
+  }
+</style>

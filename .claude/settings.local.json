@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm install)",
+      "Bash(npm show:*)",
+      "Bash(npm search:*)",
+      "Bash(npm run build:*)",
+      "Bash(pkill:*)",
+      "Bash(npm install:*)",
+      "Bash(SANITY_TOKEN=\"skc4wjNZFifBaA0ZoB20wu62xsvWbkXXA0qPuvlwd8SdE7XzmrUlGitxA15Icsdg74QETVzN0IQa9lFAmrooyt2uih335YYTQaWIk4S9C8ySfNGMb8qBQ2pujTjETbNVCdSGX3AzE0pdThYzvmZBqfymnYs8xt6UU8YtfZSsmG2SDME9hJYJ\" node seed-content.mjs)",
+      "Bash(node:*)",
+      "Bash(curl:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
